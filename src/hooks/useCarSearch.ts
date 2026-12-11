@@ -9,10 +9,14 @@ export function useCarSearch() {
   const [results, setResults] = useState<Car[]>([]);
   const [searched, setSearched] = useState(false);
 
+  // the text that was searched, so typing afterwards doesn't change the title
+  const [query, setQuery] = useState("");
+
   async function search() {
     setResults(await findCars(text));
+    setQuery(text.trim());
     setSearched(true);
   }
 
-  return { text, setText, results, searched, search };
+  return { text, setText, query, results, searched, search };
 }
